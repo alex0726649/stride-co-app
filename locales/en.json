@@ -165,6 +165,36 @@
   "store": {
     "card": {
       "details": "View details"
+    },
+    "home": {
+      "title": "Urban and sports sneakers",
+      "description": "Urban, sports and everyday sneakers to move at your own pace. Discover the new Stride 2026 collection.",
+      "badge": "NEW COLLECTION · STRIDE 2026",
+      "headline": "FIND YOUR",
+      "headlineAccent": "NEXT STEP.",
+      "lead": "Urban, sports and everyday sneakers to move at your own pace.",
+      "cta": "Explore the collection",
+      "featuredLabel": "Picked for you",
+      "featuredTitle": "Featured",
+      "viewCatalog": "View catalog",
+      "empty": "Featured products are coming soon."
+    },
+    "catalog": {
+      "breadcrumb": "Stride-Co / Store",
+      "title": "All products",
+      "description": "Stride & Co sneaker catalog: search by name or brand and filter by category.",
+      "searchTitle": "Results for “%s”",
+      "searchDescription": "Stride & Co products matching “%s”.",
+      "categoryDescription": "%s sneakers at Stride & Co.",
+      "results": "Products found: %s",
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search products...",
+      "categoryLabel": "Category",
+      "allCategories": "All categories",
+      "submit": "Search",
+      "clear": "Clear filters",
+      "empty": "No products found.",
+      "emptyHint": "Try another search or another category."
     }
   },
   "pages": {

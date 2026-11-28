@@ -1,0 +1,37 @@
+//- F2 · Catálogo con búsqueda, filtro por categoría y paginación (prototipo: #catalog).
+//- El formulario usa GET: la URL con los filtros se puede recargar, compartir y abrir directamente.
+extends ../layouts/store
+include ../mixins/productCard
+
+block content
+  .container.py-5
+    .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
+      div
+        span.tiny.text-uppercase.fw-bold= __('store.catalog.breadcrumb')
+        h1.h2.fw-bold.mb-0= heading
+        p.tiny.mb-0.mt-1= __('store.catalog.results', String(total))
+      form.d-flex.gap-2.flex-wrap(method='get' action='/products' role='search')
+        label.visually-hidden(for='catalog-q')= __('store.catalog.searchLabel')
+        input#catalog-q.form-control(type='search' name='q' value=q placeholder=__('store.catalog.searchPlaceholder') maxlength=100)
+        label.visually-hidden(for='catalog-category')= __('store.catalog.categoryLabel')
+        select#catalog-category.form-select(name='category')
+          option(value='')= __('store.catalog.allCategories')
+          each name in categories
+            option(value=name selected=name === category)= name
+        button.btn.btn-dark(type='submit')
+          i.bi.bi-search.me-1
+          | #{__('store.catalog.submit')}
+        if q || category
+          a.btn.btn-outline-secondary(href='/products')= __('store.catalog.clear')
+    if products.length
+      .row.g-4
+        each product in products
+          +productCard(product)
+      include ../partials/pagination
+    else
+      .store-panel.text-center.py-5
+        i.bi.bi-search.display-5.text-secondary
+        h2.h4.fw-bold.mt-3= __('store.catalog.empty')
+        p.text-secondary= __('store.catalog.emptyHint')
+        if q || category
+          a.btn.btn-dark(href='/products')= __('store.catalog.clear')

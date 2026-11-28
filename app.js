@@ -22,7 +22,7 @@ const inventoryRouter = require('./routes/api/inventory');
 const customersRouter = require('./routes/api/customers');
 const ordersRouter = require('./routes/api/orders');
 const authRouter = require('./routes/api/auth');
-const indexWebRouter = require('./routes/web/index');
+const storeWebRouter = require('./routes/web/store');
 const pagesWebRouter = require('./routes/web/pages');
 const authWebRouter = require('./routes/web/auth');
 
@@ -61,7 +61,7 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/auth', authRouter);
 app.use(webSession);
 app.use('/', authWebRouter);
-app.use('/', indexWebRouter);
+app.use('/', storeWebRouter);
 app.use('/', pagesWebRouter); // "Próximamente" para las secciones que no se implementan
 
 // catch 404 and forward to error handler
