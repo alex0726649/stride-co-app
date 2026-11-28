@@ -195,6 +195,15 @@
       "clear": "Limpiar filtros",
       "empty": "No se encontraron productos.",
       "emptyHint": "Prueba con otra búsqueda o con otra categoría."
+    },
+    "detail": {
+      "back": "Volver al catálogo",
+      "variantsTitle": "Variantes disponibles (talla y color)",
+      "sizeColor": "Talla %s · %s",
+      "available": "%s disponibles",
+      "soldOut": "Este producto está agotado por ahora.",
+      "noVariants": "Este producto todavía no tiene variantes a la venta.",
+      "shipping": "Envío nacional · Compra de demostración"
     }
   },
   "pages": {

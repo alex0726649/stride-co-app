@@ -47,6 +47,7 @@ Tablero de trabajo: [GitHub Project](https://github.com/users/alex0726649/projec
 | ID | Funcionalidad | Rutas | Permiso | Responsable | Evidencia |
 |---|---|---|---|---|---|
 | F1 | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Públicas; las pantallas protegidas usan `authenticate` y `authorize` | Armando Velázquez Barroso | [Capturas y validación](docs/ssr/f1-auth.md) |
+| F3 | Detalle de producto | `GET /products/:id` | Pública | Osvaldo Hernández Juárez | [Capturas y validación](docs/ssr/f3-detalle.md) |
 
 El login web usa el mismo `services/auth.service.js` que `/api/auth/login`. Guarda el JWT en la cookie `access_token` (`HttpOnly`, `SameSite=Lax`, `Secure` en producción). `authenticate` acepta la cookie o el encabezado Bearer, con prioridad del encabezado. En las rutas web, un 401 redirige a `/login?next=...` y un 403 muestra su página de error. El destino `next` solo acepta rutas internas.
 
