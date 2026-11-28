@@ -5,6 +5,7 @@ const serviceError = require('./service-error');
 const MAX_INT = 2147483647;
 const MAX_PRICE = 99999999.99;
 const PAGE_SIZE = 12;
+const FEATURED_LIMIT = 4;
 const EDITABLE_FIELDS = ['category_id', 'name', 'description', 'brand', 'price', 'active'];
 
 function validId(id) {
@@ -91,6 +92,12 @@ async function listActive({ q, category, page } = {}) {
   return { products, page: currentPage, totalPages, total };
 }
 
+// Destacados del inicio (decisión 1 del Sprint 3): los primeros productos activos,
+// igual que el prototipo. No requiere cambiar el esquema de Product.
+async function listFeatured(limit = FEATURED_LIMIT) {
+  return Product.findAll({ where: { active: true }, order: [['id', 'ASC']], limit });
+}
+
 async function findActiveById(id) {
   if (!validId(id)) throw serviceError(404, 'products.notFound');
   const product = await Product.findByPk(id, {
@@ -108,4 +115,4 @@ async function listCategories() {
   return rows.map(row => row.category_id);
 }
 
-module.exports = { listAll, findById, create, update, deactivate, destroy, listActive, findActiveById, listCategories };
+module.exports = { listAll, findById, create, update, deactivate, destroy, listActive, listFeatured, findActiveById, listCategories };

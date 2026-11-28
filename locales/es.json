@@ -165,6 +165,36 @@
   "store": {
     "card": {
       "details": "Ver detalle"
+    },
+    "home": {
+      "title": "Tenis urbanos y deportivos",
+      "description": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo. Descubre la nueva colección Stride 2026.",
+      "badge": "NUEVA COLECCIÓN · STRIDE 2026",
+      "headline": "ENCUENTRA TU",
+      "headlineAccent": "SIGUIENTE PASO.",
+      "lead": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+      "cta": "Explorar colección",
+      "featuredLabel": "Seleccionados para ti",
+      "featuredTitle": "Destacados",
+      "viewCatalog": "Ver catálogo",
+      "empty": "Pronto tendremos productos destacados."
+    },
+    "catalog": {
+      "breadcrumb": "Stride-Co / Tienda",
+      "title": "Todos los productos",
+      "description": "Catálogo de tenis Stride & Co: busca por nombre o marca y filtra por categoría.",
+      "searchTitle": "Resultados para “%s”",
+      "searchDescription": "Productos de Stride & Co que coinciden con “%s”.",
+      "categoryDescription": "Tenis de la categoría %s en Stride & Co.",
+      "results": "Productos encontrados: %s",
+      "searchLabel": "Buscar producto",
+      "searchPlaceholder": "Buscar producto...",
+      "categoryLabel": "Categoría",
+      "allCategories": "Todas las categorías",
+      "submit": "Buscar",
+      "clear": "Limpiar filtros",
+      "empty": "No se encontraron productos.",
+      "emptyHint": "Prueba con otra búsqueda o con otra categoría."
     }
   },
   "pages": {

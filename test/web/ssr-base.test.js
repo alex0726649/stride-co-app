@@ -155,7 +155,7 @@ describe('layout de la tienda', () => {
     expect(res.text).not.toMatch(/bootstrap@5\.3\.(?!3)/);
   });
 
-  it.each(['/products', '/admin', '/cart', '/my/orders'])('%s responde "Próximamente" con 200', async url => {
+  it.each(['/admin', '/cart', '/my/orders'])('%s responde "Próximamente" con 200', async url => {
     const res = await request(app).get(url).expect(200);
     expect(res.headers['content-type']).toMatch(/html/);
     expect(res.text).toContain(es.pages.comingSoon.heading);
