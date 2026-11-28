@@ -195,6 +195,15 @@
       "clear": "Clear filters",
       "empty": "No products found.",
       "emptyHint": "Try another search or another category."
+    },
+    "detail": {
+      "back": "Back to catalog",
+      "variantsTitle": "Available variants (size and color)",
+      "sizeColor": "Size %s · %s",
+      "available": "%s available",
+      "soldOut": "This product is sold out for now.",
+      "noVariants": "This product has no variants for sale yet.",
+      "shipping": "Nationwide shipping · Demo purchase"
     }
   },
   "pages": {

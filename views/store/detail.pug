@@ -1,0 +1,43 @@
+//- F3 · Detalle de producto (prototipo: #detail).
+//- La disponibilidad (stock - reserved) llega calculada desde el servicio.
+//- Sin boton de "Agregar a la bolsa": F4 no se implementa en este entregable.
+extends ../layouts/store
+include ../mixins/shoeArt
+include ../mixins/statusBadge
+
+block content
+  .container.py-5
+    a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/products')
+      i.bi.bi-arrow-left.me-1(aria-hidden='true')
+      | #{__('store.detail.back')}
+    .row.g-4
+      .col-md-6
+        +shoeArt(product, 'lg')
+      .col-md-6
+        span.tiny.text-uppercase
+          if product.category_id
+            a.text-reset(href='/products?category=' + encodeURIComponent(product.category_id))= product.category_id
+            |  / 
+          = product.brand
+        h1.fw-bold.mt-2= product.name
+        p.h3.fw-bold= formatPrice(product.price)
+        p.text-secondary.py-3= product.description
+
+        h2.h6.fw-semibold= __('store.detail.variantsTitle')
+        if variants.length
+          ul.list-group.mb-3
+            each variant in variants
+              li.list-group-item.d-flex.justify-content-between.align-items-center.gap-2
+                span
+                  strong= __('store.detail.sizeColor', variant.size, variant.color)
+                  span.d-block.tiny= __('store.detail.available', String(variant.available))
+                if variant.status !== 'active'
+                  +statusBadge(variant.status)
+          if soldOut
+            p.text-danger.fw-semibold= __('store.detail.soldOut')
+        else
+          .store-panel.text-secondary= __('store.detail.noVariants')
+
+        p.tiny.mt-3
+          i.bi.bi-truck.me-1(aria-hidden='true')
+          | #{__('store.detail.shipping')}

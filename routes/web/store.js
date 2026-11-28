@@ -6,4 +6,7 @@ const router = express.Router();
 router.get('/', controller.home);
 router.get('/products', controller.catalog);
 
+// F3 · Detalle de producto (publica).
+router.get('/products/:id', controller.detail);
+
 module.exports = router;
