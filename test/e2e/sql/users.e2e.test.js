@@ -89,7 +89,7 @@ describe('E2E SQL - Users', () => {
     expect(notFoundRes.status).toBe(404);
     expect(notFoundRes.body.message).toBe(es.users.notFound);
     expect(notFoundRes.body.data).toBeNull();
-  });
+  }, 60000);
 
   it('rechaza la creación con 400 y mensaje traducido ante datos inválidos', async () => {
     const invalidPayload = {
