@@ -1,0 +1,29 @@
+//- F2 · Portada de la tienda (prototipo: #home).
+extends ../layouts/store
+include ../mixins/productCard
+
+block content
+  section.hero
+    .container
+      .col-lg-7
+        span.badge.text-bg-light.mb-3= __('store.home.badge')
+        h1
+          = __('store.home.headline')
+          br
+          span.text-lime= __('store.home.headlineAccent')
+        p.fs-5.opacity-75= __('store.home.lead')
+        a.btn.btn-lime.btn-lg(href='/products')
+          | #{__('store.home.cta')}
+          i.bi.bi-arrow-right.ms-2
+  .container.py-5
+    .d-flex.justify-content-between.align-items-end.mb-4.gap-3.flex-wrap
+      div
+        span.text-uppercase.tiny.fw-bold= __('store.home.featuredLabel')
+        h2.fw-bold.mb-0= __('store.home.featuredTitle')
+      a.btn.btn-outline-dark(href='/products')= __('store.home.viewCatalog')
+    if featured.length
+      .row.g-4
+        each product in featured
+          +productCard(product)
+    else
+      .store-panel.text-center.text-secondary= __('store.home.empty')

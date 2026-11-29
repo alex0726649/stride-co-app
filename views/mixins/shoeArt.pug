@@ -1,0 +1,8 @@
+//- Ilustracion del tenis del prototipo. Product no tiene imagen ni color propio,
+//- asi que el fondo sale de la categoria. Lo usan la tarjeta (F2) y el detalle (F3).
+mixin shoeArt(product, size)
+  - const CATEGORY_COLORS = { Running: '#e9f1fd', Urbanos: '#f3e9df', Training: '#e6f0e9' }
+  .shoe-art(class=size === 'lg' ? 'shoe-art-lg rounded-4' : null style='background:' + (CATEGORY_COLORS[product.category_id] || '#eae8f6'))
+    if product.category_id && size !== 'lg'
+      span.tag.badge.text-bg-light= product.category_id
+    span.shoe(aria-hidden='true') 👟

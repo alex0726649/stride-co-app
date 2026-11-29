@@ -24,19 +24,18 @@ function adminToken() {
 }
 
 describe('App base', () => {
-  it('renderiza los productos en HTML público y escapa sus datos', async () => {
+  it('renderiza los destacados activos en HTML público y escapa sus datos', async () => {
     Product.findAll.mockResolvedValue([
-      Product.build({ name: 'Stride Runner', description: '<b>Edición demo</b>', brand: 'Stride & Co', price: '1299.00', active: false }),
+      Product.build({ id: 1, name: '<b>Stride Runner</b>', description: 'Edición demo', brand: 'Stride & Co', price: '1299.00', category_id: 'Running', active: true }),
     ]);
 
     const res = await request(app).get('/?lang=es').expect(200);
-    expect(Product.findAll).toHaveBeenCalledWith();
+    expect(Product.findAll).toHaveBeenCalledWith({ where: { active: true }, order: [['id', 'ASC']], limit: 4 });
     expect(res.headers['content-type']).toMatch(/html/);
-    expect(res.text).toContain('<th scope="col">Precio</th>');
-    expect(res.text).toContain('<td>Stride Runner</td>');
-    expect(res.text).toContain('<td>&lt;b&gt;Edición demo&lt;/b&gt;</td>');
-    expect(res.text).toContain('<td>Stride &amp; Co</td>');
-    expect(res.text).toContain('<td>1299.00</td>');
+    expect(res.text).toContain('&lt;b&gt;Stride Runner&lt;/b&gt;');
+    expect(res.text).toContain('Stride &amp; Co');
+    expect(res.text).toContain(new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(1299));
+    expect(res.text).toContain('href="/products/1"');
   });
 
   it('usa la página de error cuando falla la consulta del catálogo', async () => {

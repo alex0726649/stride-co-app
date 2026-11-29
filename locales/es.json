@@ -128,5 +128,140 @@
     "skuTaken": "El sku ya existe",
     "productNotFound": "El producto indicado no existe",
     "inUse": "No se puede eliminar una variante con existencias o unidades reservadas"
+  },
+  "site": {
+    "name": "Stride & Co",
+    "tagline": "MOVE YOUR WAY",
+    "description": "Tienda de tenis urbanos, deportivos y esenciales de Stride & Co."
+  },
+  "nav": {
+    "label": "Navegación de la tienda",
+    "home": "Inicio",
+    "products": "Productos",
+    "orders": "Mis pedidos",
+    "cart": "Bolsa",
+    "admin": "Administrador",
+    "logout": "Cerrar sesión"
+  },
+  "footer": {
+    "label": "Enlaces del pie de página",
+    "rights": "© %s Stride & Co. Todos los derechos reservados."
+  },
+  "lang": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "admin": {
+    "panel": "Panel administrativo",
+    "description": "Panel administrativo de Stride & Co.",
+    "breadcrumb": "Stride & Co / Administración",
+    "viewStore": "Ver tienda",
+    "nav": {
+      "products": "Productos",
+      "inventory": "Inventario"
+    }
+  },
+  "store": {
+    "card": {
+      "details": "Ver detalle"
+    },
+    "home": {
+      "title": "Tenis urbanos y deportivos",
+      "description": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo. Descubre la nueva colección Stride 2026.",
+      "badge": "NUEVA COLECCIÓN · STRIDE 2026",
+      "headline": "ENCUENTRA TU",
+      "headlineAccent": "SIGUIENTE PASO.",
+      "lead": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+      "cta": "Explorar colección",
+      "featuredLabel": "Seleccionados para ti",
+      "featuredTitle": "Destacados",
+      "viewCatalog": "Ver catálogo",
+      "empty": "Pronto tendremos productos destacados."
+    },
+    "catalog": {
+      "breadcrumb": "Stride-Co / Tienda",
+      "title": "Todos los productos",
+      "description": "Catálogo de tenis Stride & Co: busca por nombre o marca y filtra por categoría.",
+      "searchTitle": "Resultados para “%s”",
+      "searchDescription": "Productos de Stride & Co que coinciden con “%s”.",
+      "categoryDescription": "Tenis de la categoría %s en Stride & Co.",
+      "results": "Productos encontrados: %s",
+      "searchLabel": "Buscar producto",
+      "searchPlaceholder": "Buscar producto...",
+      "categoryLabel": "Categoría",
+      "allCategories": "Todas las categorías",
+      "submit": "Buscar",
+      "clear": "Limpiar filtros",
+      "empty": "No se encontraron productos.",
+      "emptyHint": "Prueba con otra búsqueda o con otra categoría."
+    },
+    "detail": {
+      "back": "Volver al catálogo",
+      "variantsTitle": "Variantes disponibles (talla y color)",
+      "sizeColor": "Talla %s · %s",
+      "available": "%s disponibles",
+      "soldOut": "Este producto está agotado por ahora.",
+      "noVariants": "Este producto todavía no tiene variantes a la venta.",
+      "shipping": "Envío nacional · Compra de demostración"
+    }
+  },
+  "pages": {
+    "comingSoon": {
+      "title": "Próximamente",
+      "heading": "Esta sección estará disponible pronto",
+      "text": "Todavía estamos trabajando en esta parte de la tienda.",
+      "back": "Volver a la tienda"
+    },
+    "errors": {
+      "back": "Volver a la tienda",
+      "forbidden": {
+        "title": "Acceso denegado",
+        "text": "Tu cuenta no tiene permiso para ver esta página."
+      },
+      "notFound": {
+        "title": "Página no encontrada",
+        "text": "La página que buscas no existe o ya no está disponible."
+      },
+      "internal": {
+        "title": "Error del servidor",
+        "text": "Ocurrió un problema al procesar tu solicitud. Inténtalo de nuevo más tarde."
+      }
+    }
+  },
+  "pagination": {
+    "label": "Paginación",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "form": {
+    "errorsTitle": "Revisa los campos marcados."
+  },
+  "common": {
+    "close": "Cerrar",
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "soldOut": "Agotado",
+      "low": "Pocas piezas"
+    }
+  },
+  "webAuth": {
+    "title": "Iniciar sesión · Stride & Co",
+    "description": "Inicia sesión en Stride & Co para acceder a las funciones de tu cuenta.",
+    "panelAccess": "Acceso al panel administrativo",
+    "heading": "Iniciar sesión",
+    "intro": "Ingresa con tu cuenta de Stride & Co.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "back": "Volver a la tienda",
+    "demoTitle": "Acceso de demostración",
+    "demoNotice": "Cuenta de prueba creada por el seed.",
+    "emailRequired": "El correo electrónico es obligatorio",
+    "emailInvalid": "Escribe un correo electrónico válido",
+    "passwordRequired": "La contraseña es obligatoria",
+    "loggedIn": "Inicio de sesión correcto",
+    "loggedOut": "Sesión cerrada"
   }
 }

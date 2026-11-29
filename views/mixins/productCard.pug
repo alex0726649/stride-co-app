@@ -1,0 +1,15 @@
+//- Tarjeta de producto del prototipo. Enlaza al detalle (/products/:id).
+include shoeArt
+
+mixin productCard(product)
+  .col-sm-6.col-lg-3
+    a.product-tile(href='/products/' + product.id)
+      +shoeArt(product)
+      .p-3
+        .tiny= product.brand
+        h3.h5.fw-bold.my-1= product.name
+        .d-flex.justify-content-between.align-items-center
+          strong= formatPrice(product.price)
+          span.text-decoration-underline.tiny
+            | #{__('store.card.details')}
+            i.bi.bi-arrow-up-right.ms-1

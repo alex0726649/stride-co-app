@@ -8,6 +8,9 @@ const cookieParser = require('cookie-parser');//cookie , pequeños datos que gua
 const logger = require('morgan');//morgan es una dependencia que registra en la terminal las solicitudes http que recibe la aplicacion
 
 const i18n = require('./config/i18n');
+const viewLocals = require('./middlewares/viewLocals');
+const errorHandler = require('./middlewares/errorHandler');
+const webSession = require('./middlewares/webSession');
 
 const indexRouter = require('./routes/api/index');
 const usersRouter = require('./routes/api/users');
@@ -19,7 +22,9 @@ const inventoryRouter = require('./routes/api/inventory');
 const customersRouter = require('./routes/api/customers');
 const ordersRouter = require('./routes/api/orders');
 const authRouter = require('./routes/api/auth');
-const indexWebRouter = require('./routes/web/index');
+const storeWebRouter = require('./routes/web/store');
+const pagesWebRouter = require('./routes/web/pages');
+const authWebRouter = require('./routes/web/auth');
 
 const app = express();// crea y devuelve la aplicacion*** importante ***
 
@@ -36,11 +41,12 @@ if (app.get('env') !== 'test') {
   accessLogStream.on('error', error => console.error('Error al escribir logs/access.log:', error.message));
   app.use(logger('combined', { stream: accessLogStream }));
 }
+app.use(cookieParser());// arriba lo requerimos aqui lo activamos; va antes de i18n para leer la cookie de idioma
 app.use(i18n.init);
 app.use(express.json());//middleware, lee el cuerpo de la solicitudes enviadas en json y lo concvierte en un valor de JS que podemos consultar e req.body
 app.use(express.urlencoded({ extended: true }));//lo mismo que el de arriba pero enviadas en url
-app.use(cookieParser());// arriba lo requerimos aqui lo activamos
 app.use(express.static(path.join(__dirname, 'public'))); // para servir doc estaticos publicos
+app.use(viewLocals); // formateadores, selector de idioma y mensajes de un solo uso para las vistas
 
 
 app.use('/health', indexRouter);
@@ -53,36 +59,17 @@ app.use('/api/inventory', inventoryRouter);
 app.use('/api/customers', customersRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/auth', authRouter);
-app.use('/', indexWebRouter);
+app.use(webSession);
+app.use('/', authWebRouter);
+app.use('/', storeWebRouter);
+app.use('/', pagesWebRouter); // "Próximamente" para las secciones que no se implementan
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {   //middleware
   next(createError(404));
 });
 
-// error handler
-app.use(function(err, req, res, _next) {// hacemos esto por que los errores de /api se contestan en json  para las otras rutas generamos un error html
-  if (req.path === '/api' || req.path.startsWith('/api/')) {
-    const status = err.status || 500;
-
-    const keys = {
-      400: err.type === 'entity.parse.failed' ? 'errors.invalidJson' : 'errors.badRequest',
-      401: 'errors.unauthorized',
-      403: 'errors.forbidden',
-      404: 'errors.notFound',
-    };
-    const message = req.__(keys[status] || 'errors.internal');
-
-    return res.status(status).json({ message, data: null });
-  }
-//aqui llegamos si el error no corresponde a la ruta /api, para eso errores ya mandamos el msj
-  res.locals.title = req.__('views.errorTitle');
-  res.locals.status = err.status || 500;
-  const errorKeys = { 400: 'errors.badRequest', 401: 'errors.unauthorized', 403: 'errors.forbidden', 404: 'errors.notFound' };
-  res.locals.message = req.__(errorKeys[err.status] || 'errors.internal'); //res.locals guarada datos para la pagina html que se regresa por eso aqui guargamos err.message
-  res.locals.error = req.app.get('env') === 'development' ? err : {}; //dependiendo de la etapa en la que estemos recibimos el err o un objeto vacio
-  res.status(err.status || 500);
-  res.render('error');//recordemos que estamos usando pug y views para plantillas
-});
+// error handler: /api responde JSON; las rutas web renderizan errors/403, 404 y 500 (ver middlewares/errorHandler.js)
+app.use(errorHandler);
 
 module.exports = app;
