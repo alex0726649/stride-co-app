@@ -274,6 +274,7 @@ button,
 }
 
 .admin-sidebar .brand {
+  display: block;
   color: #fff;
 }
 

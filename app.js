@@ -25,6 +25,7 @@ const authRouter = require('./routes/api/auth');
 const storeWebRouter = require('./routes/web/store');
 const pagesWebRouter = require('./routes/web/pages');
 const authWebRouter = require('./routes/web/auth');
+const adminWebRouter = require('./routes/web/admin');
 
 const app = express();// crea y devuelve la aplicacion*** importante ***
 
@@ -61,6 +62,7 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/auth', authRouter);
 app.use(webSession);
 app.use('/', authWebRouter);
+app.use('/', adminWebRouter);
 app.use('/', storeWebRouter);
 app.use('/', pagesWebRouter); // "Próximamente" para las secciones que no se implementan
 
