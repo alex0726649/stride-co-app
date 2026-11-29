@@ -161,6 +161,21 @@
       "products": "Productos",
       "inventory": "Inventario"
     },
+    "inventory": {
+      "title": "Inventario",
+      "description": "Consulta y ajusta las existencias y unidades reservadas por variante.",
+      "sku": "SKU",
+      "product": "Producto",
+      "size": "Talla",
+      "color": "Color",
+      "stock": "Existencias",
+      "reserved": "Reservadas",
+      "available": "Disponible",
+      "actions": "Acciones",
+      "save": "Guardar",
+      "updated": "Inventario actualizado",
+      "empty": "No hay registros de inventario."
+    },
     "products": {
       "title": "Productos",
       "description": "Administra los productos de Stride & Co, incluidos los inactivos.",
