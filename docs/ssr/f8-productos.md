@@ -16,13 +16,15 @@ Las rutas están en `routes/web/admin.js` y el controller en `controllers/web/ad
 
 Todas requieren sesión y autorización. El listado incluye activos e inactivos; los botones dependen de `can(...)`. Desactivar llama a `productService.deactivate` y conserva las variantes e inventario. Editar permite reactivar. Se reutiliza `services/product.service.js`, también usado por la API.
 
+Enviar `active=false` desde los formularios de alta o edición requiere también `products:delete:any`; sin ese permiso el servidor responde 403 antes de guardar. Las pruebas comprueban el rechazo de peticiones manipuladas y que el permiso de crear o actualizar sigue siendo obligatorio.
+
 Los formularios POST validan en el servidor, conservan valores y muestran errores traducidos con HTTP 400. Las operaciones válidas redirigen al listado (302) y muestran una confirmación una sola vez. Los productos inexistentes responden 404. Las vistas escapan los valores y funcionan mediante enlaces y formularios sin depender de JavaScript; la confirmación adicional de desactivar es progresiva.
 
 El sidebar conserva Productos e Inventario según permisos. `/admin/inventory` muestra la pantalla existente de próxima implementación, protegida con `inventory:read:any`, mientras se desarrolla S3-08.
 
 ## Validación automatizada
 
-`npm test -- --silent`: **522 pruebas y 22 suites aprobadas**, sin bases reales. `npm run lint` y `git diff --check`: aprobados.
+`npm test -- --silent`: **528 pruebas y 22 suites aprobadas**, sin bases reales, después de corregir el permiso adicional para `active=false` detectado en la revisión del PR #138. `npm run lint` y `git diff --check`: aprobados.
 
 `test/web/admin-products.test.js` verifica sesión, permisos por acción, controles visibles, listado activo/inactivo y vacío, español/inglés, formularios inválidos, límites de campos, conservación de valores, PRG y flash de un solo uso, reactivación, IDs inexistentes o inválidos, errores 500 y salida escapada sin datos sensibles. Las pruebas de rutas simulan los servicios; una prueba adicional comprueba que la desactivación del servicio usa `update({ active: false })` y no `destroy()`.
 

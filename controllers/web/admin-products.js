@@ -1,4 +1,5 @@
 const productService = require('../../services/product.service');
+const createError = require('http-errors');
 const { fieldErrors, hasErrors } = require('../../utils/validation');
 
 const FIELDS = ['name', 'description', 'brand', 'category_id', 'price', 'active'];
@@ -52,6 +53,9 @@ function save(editing) {
     const id = editing ? req.params.id : null;
     const errors = fieldErrors(req);
     if (hasErrors(errors)) return renderForm(req, res, { id, values, errors, status: 400 });
+    if (values.active === 'false' && !res.locals.can('products', 'delete', 'any')) {
+      return next(createError(403));
+    }
     try {
       if (editing) await productService.update(id, productData(values));
       else await productService.create(productData(values));

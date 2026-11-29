@@ -158,6 +158,34 @@ describe('listado y formularios SSR', () => {
 });
 
 describe('validación y PRG', () => {
+  it.each([
+    ['/admin/products', 'create'], ['/admin/products/20', 'update'],
+  ])('active=false requiere delete:any además del permiso de %s', async (path, action) => {
+    permissions([`products:${action}:any`]);
+    const res = await asAdmin('post', path).type('form').send({ ...form, active: 'false' }).expect(403);
+    expect(res.text).toContain(es.pages.errors.forbidden.title);
+    expect(spies.create).not.toHaveBeenCalled();
+    expect(spies.update).not.toHaveBeenCalled();
+    expect(spies.deactivate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['/admin/products', 'create'], ['/admin/products/20', 'update'],
+  ])('active=true sigue permitido sin delete:any: %s', async (path, action) => {
+    permissions([`products:${action}:any`]);
+    await asAdmin('post', path).type('form').send(form).expect(302);
+    expect(spies[action]).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['/admin/products', 'create'], ['/admin/products/20', 'update'],
+  ])('active=false se guarda con el permiso de la acción y delete:any: %s', async (path, action) => {
+    permissions([`products:${action}:any`, 'products:delete:any']);
+    await asAdmin('post', path).type('form').send({ ...form, active: 'false' }).expect(302);
+    const data = spies[action].mock.calls[0].at(-1);
+    expect(data.active).toBe(false);
+  });
+
   it.each(['/admin/products', '/admin/products/20'])('campos vacíos producen 400 y errores por campo: %s', async path => {
     const res = await asAdmin('post', path + '?lang=en').type('form').send({ name: '', description: '', brand: '', price: '', category_id: '' }).expect(400);
     for (const key of ['invalidName', 'invalidDescription', 'invalidBrand', 'invalidPrice', 'invalidCategory']) expect(res.text).toContain(en.admin.products[key]);
