@@ -161,6 +161,21 @@
       "products": "Products",
       "inventory": "Inventory"
     },
+    "inventory": {
+      "title": "Inventory",
+      "description": "View and adjust stock and reserved units by product variant.",
+      "sku": "SKU",
+      "product": "Product",
+      "size": "Size",
+      "color": "Color",
+      "stock": "Stock",
+      "reserved": "Reserved",
+      "available": "Available",
+      "actions": "Actions",
+      "save": "Save",
+      "updated": "Inventory updated",
+      "empty": "No inventory records."
+    },
     "products": {
       "title": "Products",
       "description": "Manage Stride & Co products, including inactive products.",

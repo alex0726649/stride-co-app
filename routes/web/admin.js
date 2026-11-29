@@ -4,7 +4,7 @@ const { body } = require('express-validator');
 const { authenticate } = require('../../middlewares/authenticate');
 const { authorize } = require('../../middlewares/authorize');
 const controller = require('../../controllers/web/admin-products');
-const pages = require('../../controllers/web/pages');
+const inventoryController = require('../../controllers/web/admin-inventory');
 const router = express.Router();
 
 function validProductId(req, _res, next) {
@@ -27,6 +27,18 @@ const validateProduct = [
     .isIn(['true', 'false']).withMessage('admin.products.invalidStatus'),
 ];
 
+const validateInventory = [
+  body('stock').isString().withMessage('inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
+  body('reserved').isString().withMessage('inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
+];
+
+function validVariantId(req, _res, next) {
+  if (!/^[1-9]\d*$/.test(req.params.variantId) || Number(req.params.variantId) > 2147483647) return next(createError(404));
+  return next();
+}
+
 // Decisiones 2 y 3: /admin redirige al listado, protegido con products:update:any.
 router.get('/admin', authenticate, authorize('products', 'update', 'any'), controller.index);
 router.get('/admin/products', authenticate, authorize('products', 'update', 'any'), controller.list);
@@ -35,7 +47,7 @@ router.post('/admin/products', authenticate, authorize('products', 'create', 'an
 router.get('/admin/products/:id/edit', authenticate, authorize('products', 'update', 'any'), validProductId, controller.edit);
 router.post('/admin/products/:id', authenticate, authorize('products', 'update', 'any'), validProductId, validateProduct, controller.update);
 router.post('/admin/products/:id/delete', authenticate, authorize('products', 'delete', 'any'), validProductId, controller.deactivate);
-// El enlace del sidebar existe, pero el ajuste real de inventario pertenece a S3-08.
-router.get('/admin/inventory', authenticate, authorize('inventory', 'read', 'any'), pages.comingSoon);
+router.get('/admin/inventory', authenticate, authorize('inventory', 'read', 'any'), inventoryController.list);
+router.post('/admin/inventory/:variantId', authenticate, authorize('inventory', 'update', 'any'), validVariantId, validateInventory, inventoryController.update);
 
 module.exports = router;

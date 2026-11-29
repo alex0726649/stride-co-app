@@ -4,6 +4,7 @@ const config = require('config');
 const createError = require('http-errors');
 const app = require('../../app');
 const productService = require('../../services/product.service');
+const inventoryService = require('../../services/inventory.service');
 const { User, Role, Product } = require('../../models/relationals');
 const es = require('../../locales/es.json');
 const en = require('../../locales/en.json');
@@ -37,6 +38,7 @@ beforeEach(() => {
     create: jest.spyOn(productService, 'create').mockResolvedValue(product),
     update: jest.spyOn(productService, 'update').mockResolvedValue(product),
     deactivate: jest.spyOn(productService, 'deactivate').mockResolvedValue({ ...product, active: false }),
+    inventoryList: jest.spyOn(inventoryService, 'list').mockResolvedValue([]),
   };
 });
 
@@ -87,10 +89,11 @@ describe('sesión y permisos del panel', () => {
     expect(res.text).not.toContain('href="/admin/users"');
   });
 
-  it('inventario enlaza a un placeholder protegido mientras llega S3-08', async () => {
+  it('inventario abre el listado para quien tiene read:any y sigue protegido', async () => {
     const res = await asAdmin('get', '/admin/products').expect(200);
     expect(res.text).toContain('href="/admin/inventory"');
     await asAdmin('get', '/admin/inventory').expect(200);
+    expect(spies.inventoryList).toHaveBeenCalled();
     await request(app).get('/admin/inventory').expect(302);
     permissions(['products:read:any']);
     await asAdmin('get', '/admin/inventory').expect(403);

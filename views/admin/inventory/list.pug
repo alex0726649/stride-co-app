@@ -1,0 +1,43 @@
+extends ../../layouts/admin
+include ../../mixins/table
+include ../../mixins/statusBadge
+
+block content
+  p.tiny.mb-3= __('admin.inventory.description')
+  +table([__('admin.inventory.sku'), __('admin.inventory.product'), __('admin.inventory.size'), __('admin.inventory.color'), __('admin.inventory.stock'), __('admin.inventory.reserved'), __('admin.inventory.available'), __('admin.inventory.actions')])
+    each item in items
+      - const product = item.variant && item.variant.product
+      - const formId = 'inventory-update-' + item.variant_id
+      - const editing = variantId === String(item.variant_id)
+      - const rowValues = editing && values ? values : { stock: String(item.stock), reserved: String(item.reserved) }
+      tr
+        td= item.variant ? item.variant.sku : ''
+        td= product ? product.name : ''
+        td= item.variant ? item.variant.size : ''
+        td= item.variant ? item.variant.color : ''
+        td
+          if can('inventory', 'update', 'any')
+            input.form-control.form-control-sm(type='number' name='stock' form=formId min='0' max='2147483647' step='1' required value=rowValues.stock aria-label=__('admin.inventory.stock') aria-invalid=editing && errors.stock ? 'true' : 'false')
+            if editing && errors.stock
+              .invalid-feedback.d-block= errors.stock
+          else
+            = item.stock
+        td
+          if can('inventory', 'update', 'any')
+            input.form-control.form-control-sm(type='number' name='reserved' form=formId min='0' max='2147483647' step='1' required value=rowValues.reserved aria-label=__('admin.inventory.reserved') aria-invalid=editing && errors.reserved ? 'true' : 'false')
+            if editing && errors.reserved
+              .invalid-feedback.d-block= errors.reserved
+          else
+            = item.reserved
+        td.text-nowrap
+          span= item.available
+          if item.available <= 0
+            | &nbsp;
+            +statusBadge('soldOut')
+        td
+          if can('inventory', 'update', 'any')
+            form(id=formId method='post' action='/admin/inventory/' + item.variant_id)
+            button.btn.btn-sm.btn-outline-primary(type='submit' form=formId)= __('admin.inventory.save')
+    else
+      tr
+        td.text-center.text-secondary.py-4(colspan=8)= __('admin.inventory.empty')
