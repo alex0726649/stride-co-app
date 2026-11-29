@@ -160,6 +160,38 @@
     "nav": {
       "products": "Products",
       "inventory": "Inventory"
+    },
+    "products": {
+      "title": "Products",
+      "description": "Manage Stride & Co products, including inactive products.",
+      "newTitle": "New product",
+      "editTitle": "Edit product",
+      "newDescription": "Create a product for the Stride & Co catalog.",
+      "editDescription": "Edit product details for %s.",
+      "id": "ID",
+      "name": "Name",
+      "brand": "Brand",
+      "category": "Category",
+      "price": "Price",
+      "status": "Status",
+      "actions": "Actions",
+      "productDescription": "Description",
+      "edit": "Edit",
+      "deactivate": "Deactivate",
+      "confirmDeactivate": "Deactivate product %s?",
+      "empty": "No products have been registered.",
+      "create": "Create product",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "created": "Product created",
+      "updated": "Product updated",
+      "deactivated": "Product deactivated",
+      "invalidName": "Name is required and must be at most 150 characters.",
+      "invalidDescription": "Description is required.",
+      "invalidBrand": "Brand is required and must be at most 100 characters.",
+      "invalidCategory": "Category is required and must be at most 100 characters.",
+      "invalidPrice": "Price must be a number between 0 and 99999999.99.",
+      "invalidStatus": "Select a valid status."
     }
   },
   "store": {

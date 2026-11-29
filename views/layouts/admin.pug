@@ -20,7 +20,7 @@ html(lang=locale)
     link(rel='stylesheet' href='/css/stride.css')
   body
     aside.admin-sidebar
-      a.brand.d-block.px-3.mb-3(href='/admin') STRIDE#[span -CO]
+      a.brand.px-3.mb-3(href='/admin') STRIDE#[span -CO]
       .sidebar-label.text-uppercase.tiny.px-3.mb-3= __('admin.panel')
       nav.nav.flex-column(aria-label=__('admin.panel'))
         each link in adminLinks

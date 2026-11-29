@@ -1,0 +1,31 @@
+extends ../../layouts/admin
+include ../../mixins/table
+include ../../mixins/statusBadge
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3.flex-wrap.gap-2
+    p.tiny.mb-0= __('admin.products.description')
+    if can('products', 'create', 'any')
+      a.btn.btn-dark(href='/admin/products/new')
+        i.bi.bi-plus.me-1(aria-hidden='true')
+        = __('admin.products.newTitle')
+  +table([__('admin.products.id'), __('admin.products.name'), __('admin.products.category'), __('admin.products.price'), __('admin.products.status'), __('admin.products.actions')])
+    each product in products
+      tr
+        td= product.id
+        td
+          strong= product.name
+          .tiny= product.brand
+        td= product.category_id
+        td.text-nowrap= formatPrice(product.price)
+        td: +statusBadge(product.active ? 'active' : 'inactive')
+        td
+          .d-flex.flex-wrap.gap-2
+            if can('products', 'update', 'any')
+              a.btn.btn-sm.btn-outline-primary(href='/admin/products/' + product.id + '/edit')= __('admin.products.edit')
+            if product.active && can('products', 'delete', 'any')
+              form(method='post' action='/admin/products/' + product.id + '/delete' data-confirm=__('admin.products.confirmDeactivate', product.name))
+                button.btn.btn-sm.btn-outline-danger(type='submit')= __('admin.products.deactivate')
+    else
+      tr
+        td.text-center.text-secondary.py-4(colspan=6)= __('admin.products.empty')
