@@ -79,6 +79,21 @@ describe('sesión y permisos del panel', () => {
     expect(spies.listAll).not.toHaveBeenCalled();
   });
 
+  it('/admin lleva a inventario a quien solo puede consultarlo (rol de ventas)', async () => {
+    permissions(['products:read:any', 'inventory:read:any']);
+    const res = await asAdmin('get', '/admin').expect(302);
+    expect(res.headers.location).toBe('/admin/inventory');
+    const panel = await asAdmin('get', '/admin/inventory').expect(200);
+    expect(panel.text).toContain('href="/admin/inventory"');
+    expect(panel.text).not.toContain('href="/admin/products"');
+  });
+
+  it('/admin responde 403 HTML si el rol no puede ver ninguna sección', async () => {
+    permissions(['products:read:any', 'orders:read:own']);
+    const res = await asAdmin('get', '/admin?lang=en').expect(403).expect('Content-Type', /html/);
+    expect(res.text).toContain(en.pages.errors.forbidden.title);
+  });
+
   it('solo muestra botones y enlaces autorizados por can', async () => {
     permissions(['products:update:any']);
     const res = await asAdmin('get', '/admin/products').expect(200);

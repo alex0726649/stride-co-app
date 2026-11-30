@@ -33,6 +33,7 @@ const app = express();// crea y devuelve la aplicacion*** importante ***
 //vistas son archivos que se usan como plantillas para generar pag html
 app.set('views', path.join(__dirname, 'views'));// aqui buscalas express
 app.set('view engine', 'pug'); //express,  usa pug para interpretar las plantillas
+app.locals.adminSections = require('./utils/admin-sections'); // menu del panel y destino de GET /admin
 
 app.use(logger('dev'));//middleware, activa a morgan que jalamos arriba 'dev' es un formtato de morgan
 if (app.get('env') !== 'test') {

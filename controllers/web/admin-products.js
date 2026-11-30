@@ -22,8 +22,13 @@ function renderForm(req, res, { id = null, values, errors = {}, status = 200 }) 
   });
 }
 
-function index(_req, res) {
-  return res.redirect('/admin/products');
+// GET /admin: redirige a la primera seccion permitida segun los permisos de la BD.
+// Si el rol no puede ver ninguna, 403. No muestra datos: cada destino tiene su authorize.
+function index(req, res, next) {
+  const section = req.app.locals.adminSections
+    .find(item => res.locals.can(item.resource, item.action, 'any'));
+  if (!section) return next(createError(403));
+  return res.redirect(section.href);
 }
 
 async function list(req, res, next) {
