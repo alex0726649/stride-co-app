@@ -13,7 +13,7 @@ El proyecto se desarrolla como parte del curso Desarrollo de Aplicaciones Web, a
 | **Carrera** | Ingeniería en Computación |
 | **Materia** | Desarrollo de Aplicaciones Web |
 | **Docente** | Mtro. Luis Antonio Ramírez Martínez |
-| **Actividad** | Proyecto Integrador — Entregable 2. Backend completo, internacionalizado y desplegado sin costo |
+| **Actividad** | Proyecto Integrador — Entregable 3. Interfaz web con renderizado del lado del servidor (SSR) |
 
 ## Equipo
 
@@ -24,11 +24,14 @@ El proyecto se desarrolla como parte del curso Desarrollo de Aplicaciones Web, a
 | Jenny Guadalupe Quintana Sánchez | Developer |
 | Armando Velázquez Barroso | Developer |
 
-Tablero de trabajo: [GitHub Project](https://github.com/users/alex0726649/projects/1). Las tareas del sprint están en [`tareas_sprint_2.md`](tareas_sprint_2.md).
+Tablero de trabajo: [GitHub Project](https://github.com/users/alex0726649/projects/1). Las tareas de cada sprint están en [`tareas_sprint_2.md`](tareas_sprint_2.md) y [`tareas_sprint_3.md`](tareas_sprint_3.md).
 
 ## Contenido
 
+- [Funcionalidades SSR](#funcionalidades-ssr)
 - [API pública](#api-pública)
+- [Sesión web](#sesión-web)
+- [Cómo agregar una pantalla nueva](#cómo-agregar-una-pantalla-nueva)
 - [Estado actual](#estado-actual)
 - [Instalación desde cero](#instalación-desde-cero)
 - [Configuración y secretos](#configuración-y-secretos)
@@ -44,25 +47,30 @@ Tablero de trabajo: [GitHub Project](https://github.com/users/alex0726649/projec
 
 ## Funcionalidades SSR
 
+La tienda y el panel administrativo se renderizan en el servidor con Pug, a partir del prototipo [`docs/prototipo/stride_co_mockup.html`](docs/prototipo/stride_co_mockup.html). Cada pantalla es una ruta de Express que usa los **mismos servicios** que la API (`services/`), el mismo JWT y el mismo RBAC del Entregable 2. Cumple los 12 elementos de la definición de terminado: ruta y controller web, servicio compartido, vista con layout, SSR verificable, autenticación y RBAC, formularios con validación en el servidor y PRG, estados de la pantalla, i18n, salida escapada, pruebas y evidencia.
+
 | ID | Funcionalidad | Rutas | Permiso | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| F1 | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Públicas; las pantallas protegidas usan `authenticate` y `authorize` | Armando Velázquez Barroso | [Capturas y validación](docs/ssr/f1-auth.md) |
-| F3 | Detalle de producto | `GET /products/:id` | Pública | Osvaldo Hernández Juárez | [Capturas y validación](docs/ssr/f3-detalle.md) |
-| F8 | Administración de productos | `GET /admin`, `GET /admin/products`, `GET /admin/products/new`, `POST /admin/products`, `GET /admin/products/:id/edit`, `POST /admin/products/:id`, `POST /admin/products/:id/delete` | `products:update:any` para entrar, listar y editar; `products:create:any` para crear; `products:delete:any` para desactivar | Armando Velázquez Barroso | [Validación y evidencias pendientes](docs/ssr/f8-productos.md) |
+| F1 | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Públicas; las pantallas protegidas usan `authenticate` y `authorize` | Armando Velázquez Barroso | [docs/ssr/f1-auth.md](docs/ssr/f1-auth.md) |
+| F2 | Inicio y catálogo | `GET /`, `GET /products?q=&category=&page=` | Pública | José Alejandro Pérez Millán | [docs/ssr/f2-catalogo.md](docs/ssr/f2-catalogo.md) |
+| F3 | Detalle de producto | `GET /products/:id` | Pública | Osvaldo Hernández Juárez | [docs/ssr/f3-detalle.md](docs/ssr/f3-detalle.md) |
+| F8 | Administración de productos | `GET /admin`, `GET /admin/products`, `GET /admin/products/new`, `POST /admin/products`, `GET /admin/products/:id/edit`, `POST /admin/products/:id`, `POST /admin/products/:id/delete` | `products:update:any` para entrar, listar y editar; `products:create:any` para crear; `products:delete:any` para desactivar | Armando Velázquez Barroso | [docs/ssr/f8-productos.md](docs/ssr/f8-productos.md) |
+| F10 | Inventario | `GET /admin/inventory`, `POST /admin/inventory/:variantId` | `inventory:read:any` para consultar; `inventory:update:any` para ajustar | Jenny Guadalupe Quintana Sánchez | [docs/ssr/f10-inventario.md](docs/ssr/f10-inventario.md) |
 
-El login web usa el mismo `services/auth.service.js` que `/api/auth/login`. Guarda el JWT en la cookie `access_token` (`HttpOnly`, `SameSite=Lax`, `Secure` en producción). `authenticate` acepta la cookie o el encabezado Bearer, con prioridad del encabezado. En las rutas web, un 401 redirige a `/login?next=...` y un 403 muestra su página de error. El destino `next` solo acepta rutas internas.
+Cumple las reglas de selección del entregable: incluye F1, dos funcionalidades de la tienda (F2 y F3), dos del panel (F8 y F10) y dos que escriben datos con formularios (F8 y F10). Cada integrante es responsable de al menos una.
 
-El middleware web expone únicamente nombre y email en `currentUser` y calcula `can(...)` con los permisos de la base. Las cookies inválidas, expiradas o de usuarios inactivos se borran. El header cierra sesión mediante un formulario POST, sin JavaScript. Login y logout dejan una confirmación de un solo uso.
-
-Las cuentas de prueba son las de la tabla siguiente. El recuadro de acceso demo se controla con `web.showDemoAccess` y siempre se oculta en producción. Las pruebas de F1 están en `test/web/auth.test.js` y usan servicios simulados sin bases reales.
+Las secciones del prototipo que no se implementan (bolsa y mis pedidos) abren una página **Próximamente** con código `200`, para que el menú no tenga enlaces rotos. El panel solo muestra en su menú las secciones implementadas que el rol puede usar.
 
 ## API pública
 
-La API está desplegada en Render desde la rama `staging` (auto-deploy en cada push), con Render PostgreSQL y MongoDB Atlas en sus planes gratuitos. El servicio web y la base PostgreSQL están en la región Oregon. El procedimiento completo para recrear el despliegue está en [`docs/deploy-render.md`](docs/deploy-render.md).
+La aplicación (tienda, panel y API) está desplegada en Render desde la rama `staging` (auto-deploy en cada push), con Render PostgreSQL y MongoDB Atlas en sus planes gratuitos. El servicio web y la base PostgreSQL están en la región Oregon. El procedimiento completo para recrear el despliegue está en [`docs/deploy-render.md`](docs/deploy-render.md).
 
 | Dato | Contenido |
 |---|---|
 | URL pública | <https://stride-co-app-staging.onrender.com> |
+| Tienda | <https://stride-co-app-staging.onrender.com/> (inicio) y [`/products`](https://stride-co-app-staging.onrender.com/products) (catálogo). Públicas, sin iniciar sesión. |
+| Panel administrativo | <https://stride-co-app-staging.onrender.com/admin>. Sin sesión redirige a `/login`; con la cuenta `admin` abre el listado de productos. |
+| API | Bajo [`/api`](#tabla-de-endpoints), con `Authorization: Bearer <token>`. |
 | Health Check | `GET /health` → `200 {"status":"UP"}`. Render lo usa como Health Check Path. |
 | Usuarios de demostración | Ver la tabla siguiente. Son cuentas ficticias creadas por `npm run seed`. |
 | Ejemplo de uso | Ver [Probar el despliegue](#probar-el-despliegue). |
@@ -77,6 +85,16 @@ La API está desplegada en Render desde la rama `staging` (auto-deploy en cada p
 | `admin` | `admin@stride-demo.example` | `StrideDemo-Admin-2026!` | Todo |
 | `sales` | `sales@stride-demo.example` | `StrideDemo-Sales-2026!` | Catálogo, inventario, clientes y solo sus órdenes asignadas |
 | `user` | `user@stride-demo.example` | `StrideDemo-User-2026!` | Catálogo, su perfil de cliente y solo sus órdenes |
+
+**Qué usuario usar para probar cada funcionalidad:**
+
+| ID | Funcionalidad | Usuario demo | Qué se comprueba |
+|---|---|---|---|
+| F1 | Inicio y cierre de sesión | Cualquiera de los tres | Entrar en `/login`, ver el nombre en el encabezado y salir con **Cerrar sesión**. Con una contraseña incorrecta el formulario vuelve con un mensaje. |
+| F2 | Inicio y catálogo | Ninguno (pública) | Destacados en `/`, búsqueda, filtro por categoría y paginación en `/products`. |
+| F3 | Detalle de producto | Ninguno (pública) | `/products/:id` con variantes y disponibilidad; un producto inactivo o inexistente responde `404`. |
+| F8 | Administración de productos | `admin` | Crear, editar y desactivar en `/admin/products`. Con `sales` o `user`, `/admin/products` responde `403`. |
+| F10 | Inventario | `admin` para ajustar; `sales` para consultar | `admin` ajusta existencias y reservadas en `/admin/inventory`; `sales` ve la tabla sin botones; `user` recibe `403`. |
 
 > El plan gratuito de Render suspende el servicio tras 15 minutos sin tráfico. La primera petición después de eso tarda alrededor de 50 segundos; consulta `/health` antes de probar.
 
@@ -112,13 +130,99 @@ Para ver un `403`, inicia sesión como `sales` y consulta `GET /api/users`. Para
 - La plantilla [`config/local-production.example.json`](config/local-production.example.json) muestra la forma del archivo sin valores reales: `jwt.secret`, los datos de conexión de Render PostgreSQL y la URI de Atlas.
 - En el servicio solo se definen las variables `NODE_ENV=production` y `PORT` (la segunda la asigna Render).
 
+## Sesión web
+
+La tienda y el panel usan el **mismo JWT** que la API. La diferencia es dónde viaja: el navegador lo guarda en una cookie y los clientes de la API lo mandan en el encabezado `Authorization`.
+
+```
+POST /login ──► services/auth.service.js (bcrypt) ──► JWT firmado con jwt.secret (15 min)
+            ──► cookie access_token (HttpOnly) ──► 302 a `next` o a /
+
+GET /admin/products ──► authenticate (lee la cookie) ──► authorize('products','update','any') ──► vista
+                    └─► sin sesión válida: 401 ──► errorHandler ──► 302 a /login?next=/admin/products
+```
+
+1. **Inicio de sesión.** `POST /login` valida el formulario en el servidor y comprueba las credenciales con `services/auth.service.js`, el mismo servicio que `POST /api/auth/login`. Si son correctas, guarda el JWT en la cookie `access_token` y redirige (`302`) a la página pedida en `next`, o a `/`. Si no, vuelve a mostrar el formulario con el email capturado (nunca la contraseña) y un mensaje traducido.
+2. **La cookie.** `utils/session-cookie.js` la crea con `httpOnly` (JavaScript no puede leerla), `sameSite: 'lax'`, `path: '/'` y `secure` en producción (solo viaja por HTTPS). El token no se guarda en `localStorage` ni en `sessionStorage`.
+3. **Cómo la lee `authenticate`.** `middlewares/authenticate.js` obtiene el token con `getToken`: primero el encabezado `Authorization: Bearer <token>` (clientes de la API) y, si no viene, la cookie `access_token` (navegador). `express-jwt` verifica firma, algoritmo, expiración, emisor y destinatario; después `loadUser` comprueba que el usuario exista y esté activo, y lo deja en `req.user`.
+4. **Sesión opcional en las páginas públicas.** `middlewares/webSession.js` lee la cookie en todas las rutas web. Si es válida, deja en `res.locals` solo `currentUser` (nombre y email) y la función `can(recurso, acción, alcance)`, calculada con los permisos de la base igual que `authorize`. Las vistas la usan para mostrar u ocultar botones; ocultar un botón no sustituye a `authorize` en la ruta. Una cookie inválida, expirada o de un usuario inactivo se ignora y se borra.
+5. **Redirección a `/login`.** `authenticate` y `authorize` mandan los errores con `next(createError(...))` al manejador central (`middlewares/errorHandler.js`). En `/api/*` el error se responde en JSON, igual que en el Entregable 2. En las rutas web, un `401` redirige a `/login?next=<url pedida>` y un `403` renderiza `errors/403.pug` con su código. Después del login, `next` solo se acepta si es una ruta interna (empieza con `/` y no con `//`), para no redirigir a otro sitio.
+6. **Cierre de sesión.** `POST /logout` borra la cookie y regresa a la tienda. En el encabezado es un formulario `POST`, así que funciona sin JavaScript.
+7. **Expiración.** El token dura 15 minutos (`jwt.expiresIn`). Al vencer, la siguiente página protegida redirige a `/login`.
+
+Login y logout dejan un mensaje de confirmación de un solo uso (cookie `flash`, ver `middlewares/viewLocals.js`). El recuadro con las cuentas de demostración del prototipo se controla con `web.showDemoAccess` y siempre se oculta en producción.
+
+## Cómo agregar una pantalla nueva
+
+Ejemplo: una página de solo lectura `GET /admin/variants` con el listado de variantes.
+
+1. **Servicio** en `services/`. Las consultas y reglas de negocio viven aquí, no en el controller, para que la API y la web usen el mismo código. No conoce `req` ni `res`: recibe parámetros simples y devuelve datos, o lanza un error con código (`http-errors`).
+
+   ```javascript
+   // services/variant.service.js
+   const { ProductVariant } = require('../models/relationals');
+   async function listAll() {
+     return ProductVariant.findAll({ order: [['id', 'ASC']] });
+   }
+   module.exports = { listAll };
+   ```
+
+2. **Controller web** en `controllers/web/`. Llama al servicio y responde con `res.render()` o `res.redirect()`; los errores van con `next(err)`. Pasa a la vista un `title` y una `description` generados a partir de los datos.
+
+   ```javascript
+   // controllers/web/admin-variants.js
+   const variantService = require('../../services/variant.service');
+   async function list(req, res, next) {
+     try {
+       const variants = await variantService.listAll();
+       return res.render('admin/variants/list', {
+         title: req.__('admin.variants.title'), description: req.__('admin.variants.description'), variants,
+       });
+     } catch (error) { return next(error); }
+   }
+   module.exports = { list };
+   ```
+
+3. **Ruta** en `routes/web/` (`store.js` para la tienda, `admin.js` para el panel). `GET` para consultar y `POST` para modificar. Si es protegida, lleva `authenticate` + `authorize` con una clave que exista en `database/rbac-matrix.json`. Las rutas no contienen consultas.
+
+   ```javascript
+   // routes/web/admin.js
+   router.get('/admin/variants', authenticate, authorize('variants', 'read', 'any'), variantsController.list);
+   ```
+
+4. **Vista Pug** en `views/`. Extiende `layouts/store` o `layouts/admin`, define los bloques que necesite (`title`, `description`, `content`) y usa los partials (`flash`, `pagination`, `formErrors`) y mixins (`productCard`, `table`, `formField`, `statusBadge`). Solo salida escapada (`=` y `#{}`); los botones se muestran con `can(...)`, nunca comparando el rol.
+
+   ```pug
+   //- views/admin/variants/list.pug
+   extends ../../layouts/admin
+   include ../../mixins/table
+
+   block content
+     +table([__('admin.variants.sku'), __('admin.variants.size')])
+       each variant in variants
+         tr
+           td= variant.sku
+           td= variant.size
+       else
+         tr: td(colspan=2)= __('admin.variants.empty')
+   ```
+
+5. **Textos** en `locales/es.json` y `locales/en.json`, **a la vez** y con las mismas claves (`admin.variants.title`, `admin.variants.empty`…). Precios y fechas con `formatPrice` y `formatDate`. `test/i18n.test.js` falla si los catálogos no tienen las mismas claves.
+6. **Formularios** (si los hay): validación en el servidor con `express-validator` y `fieldErrors(req)` de `utils/validation.js`. Si es inválido, `400` con el mismo formulario, los errores por campo y los valores capturados. Si es válido, `res.flash('success', 'clave')` y `302` a la página de listado (PRG).
+7. **Menú y "Próximamente".** Agregar el enlace en `views/layouts/admin.pug` o `views/partials/store-header.pug`. Si la ruta estaba en la lista de `routes/web/pages.js`, quitarla de ahí.
+8. **Pruebas** en `test/web/<pantalla>.test.js` con Jest y Supertest, simulando el servicio con `jest.spyOn`: `200` con los datos, `302` a `/login` sin sesión, `403` sin permiso, `404`, `400` y `302` en formularios, español e inglés, y que el HTML no contenga `password_hash` ni `salt_key`.
+9. **Evidencia** en `docs/ssr/` (prototipo e implementación lado a lado y *Ver código fuente* con los datos) y una fila en la tabla [Funcionalidades SSR](#funcionalidades-ssr).
+
 ## Estado actual
 
 El backend sigue esta arquitectura:
 
 ```
-HTTP Request → Express → authenticate (JWT) → authorize (RBAC) → Controller → Modelo (Sequelize / Mongoose) → PostgreSQL / MongoDB
+API:  HTTP Request → Express → authenticate (JWT) → authorize (RBAC) → controllers/api → services → Modelo (Sequelize / Mongoose) → PostgreSQL / MongoDB
+Web:  Navegador    → Express → webSession / authenticate (cookie) → authorize → controllers/web → services → Modelo → res.render(Pug) → HTML
 ```
+
+- **Interfaz web SSR:** tienda y panel administrativo con Pug, renderizados en el servidor con los mismos servicios, JWT y RBAC que la API. Ver [Funcionalidades SSR](#funcionalidades-ssr) y [Sesión web](#sesión-web).
 
 - **PostgreSQL + Sequelize:** usuarios, roles, permisos (relación N:M en `role_permission`), productos, variantes e inventario.
 - **MongoDB + Mongoose:** clientes y órdenes.
@@ -563,9 +667,12 @@ La API responde en **español** (`es`, predeterminado) e **inglés** (`en`). Se 
 
 El idioma se decide en este orden:
 
-1. Parámetro de consulta `?lang=en`.
-2. Encabezado `Accept-Language`. Las variantes regionales se resuelven al idioma base (`es-MX` → `es`).
-3. Español, si no se indica nada o el idioma no está soportado (`?lang=fr`).
+1. Parámetro de consulta `?lang=en`. En las páginas web, además guarda la cookie `lang` para conservar el idioma al navegar.
+2. Cookie `lang`, **solo en las rutas web**. En `/api` se ignora, así que la API se comporta igual que en el Entregable 2.
+3. Encabezado `Accept-Language`. Las variantes regionales se resuelven al idioma base (`es-MX` → `es`).
+4. Español, si no se indica nada o el idioma no está soportado (`?lang=fr`).
+
+En la tienda y el panel, el selector **ES / EN** del encabezado cambia el idioma conservando la ruta y el query string actuales, y la página indica su idioma en `<html lang>`.
 
 ```bash
 curl "http://localhost:3000/api/no-existe?lang=en"
@@ -606,11 +713,22 @@ Cada recurso tiene su archivo (`test/<recurso>.test.js`) y cubre éxito, `400`, 
 | `test/authorize.test.js` | El middleware con `any`, `own`, `401` y `403`. |
 | `test/rbac.test.js` | `admin` borra un producto, `sales` recibe `403`, y los casos `401` sin token. |
 
+Las pantallas SSR tienen sus propias pruebas en `test/web/`, también con los servicios simulados (`jest.spyOn`) y sin bases reales:
+
+| Archivo | Qué comprueba |
+|---|---|
+| `test/web/ssr-base.test.js` | Errores web (`404` HTML) y de API (`404` JSON), `401` → `/login?next=`, `403`, sin stack en producción, cookie de idioma, `<html lang>`, selector ES / EN, "Próximamente", mensaje de un solo uso, formateadores, validación y mixins. |
+| `test/web/auth.test.js` | F1: formulario de login, `400` con campos vacíos, credenciales incorrectas, cookie `HttpOnly`, `next` interno o externo, logout y redirección a `/login`. |
+| `test/web/catalog.test.js` | F2: destacados, catálogo, `q` / `category` / `page` al servicio, estado vacío, paginación con filtros, título y descripción, es y en. |
+| `test/web/product-detail.test.js` | F3: detalle con disponibilidad, agotado, `404` (inexistente, inactivo o id no numérico), título y meta, es y en. |
+| `test/web/admin-products.test.js` | F8: `302` sin sesión, `403` sin permiso, listado, `400` con errores y valores, `302` con mensaje (PRG), `404`, es y en. |
+| `test/web/admin-inventory.test.js` | F10: `302`, `403` para `user` y para `sales` al ajustar, validación de `reserved <= stock`, PRG, `404`, es y en. |
+
 Para ejecutar un solo archivo: `npm test -- test/roles.test.js`.
 
 ### Pruebas E2E
 
-Las suites de `test/e2e/` llaman a la **API en ejecución** con Supertest; no importan `app.js` ni usan mocks. Se generaron con Google Antigravity desde la terminal con la cuenta UACH y el equipo las revisó y corrigió. El proceso completo (prompts, correcciones y verificación de que cada prueba falla al romper el código) está en [`docs/e2e-antigravity.md`](docs/e2e-antigravity.md).
+Las suites de `test/e2e/` llaman a la **aplicación en ejecución** con Supertest; no importan `app.js` ni usan mocks. Las suites de la API (Entregable 2) se generaron con Google Antigravity desde la terminal con la cuenta UACH y el equipo las revisó y corrigió. El proceso completo (prompts, correcciones y verificación de que cada prueba falla al romper el código) está en [`docs/e2e-antigravity.md`](docs/e2e-antigravity.md).
 
 | Suite | Qué cubre |
 |---|---|
@@ -619,9 +737,10 @@ Las suites de `test/e2e/` llaman a la **API en ejecución** con Supertest; no im
 | `i18n` | Respuestas en español e inglés con `?lang` y `Accept-Language`. |
 | `sql/` | Ciclo completo de users, roles, permissions, products, variants e inventory. |
 | `customers`, `orders` | Ciclo completo de los recursos de MongoDB y la relación orden → cliente. |
-| **Total** | **12 suites y 50 pruebas.** |
+| `web` | Flujo de la interfaz web con `request.agent()` (conserva las cookies): `POST /login` con el admin demo → `GET /admin/products` `200` con un producto del seed → `POST /logout` → `GET /admin/products` `302` a `/login`. También el panel sin sesión y credenciales incorrectas. |
+| **Total** | **13 suites y 53 pruebas.** |
 
-Cada suite limpia en `afterAll` lo que crea, así que se pueden ejecutar varias veces seguidas.
+Cada suite limpia en `afterAll` lo que crea (la suite `web` no crea datos), así que se pueden ejecutar varias veces seguidas.
 
 **En local:**
 
@@ -660,7 +779,9 @@ stride-co-app/
 |   |-- i18n.js                Configuración de idiomas
 |   |-- sequelize.js           Conexión a PostgreSQL
 |   `-- mongoose.js            Conexión a MongoDB
-|-- controllers/               Lógica de cada recurso
+|-- controllers/
+|   |-- api/                   Controllers de la API: responden JSON { message, data }
+|   `-- web/                   Controllers web: res.render() o res.redirect()
 |-- database/
 |   |-- rbac-matrix.json       Matriz RBAC (fuente del seed)
 |   |-- seed.js                npm run seed
@@ -671,6 +792,8 @@ stride-co-app/
 |-- docs/
 |   |-- api.md                 Contrato de la API
 |   |-- deploy-render.md       Despliegue en Render, PostgreSQL y Atlas
+|   |-- prototipo/             Prototipo HTML del Entregable 3 (referencia de estilo y datos)
+|   |-- ssr/                   Evidencia de cada funcionalidad SSR
 |   |-- e2e-antigravity.md     Registro de las pruebas E2E con Antigravity
 |   |-- sprint2-validacion.md  Validación de la entrega del Sprint 2
 |   |-- evidencias/            Logs de las rupturas E2E y reporte de validación
@@ -679,21 +802,42 @@ stride-co-app/
 |   `-- transcripcion-cliente.md  Entrevista con el cliente
 |-- locales/                   Catálogos de traducción (es.json, en.json)
 |-- middlewares/
-|   |-- authenticate.js        Verificación de JWT y carga del usuario
-|   `-- authorize.js           Autorización RBAC
+|   |-- authenticate.js        Verificación de JWT (encabezado Bearer o cookie) y carga del usuario
+|   |-- authorize.js           Autorización RBAC
+|   |-- webSession.js          Sesión opcional en la web: currentUser y can()
+|   |-- viewLocals.js          Formateadores, selector de idioma y mensajes de un solo uso
+|   |-- errorHandler.js        JSON en /api; en la web, redirección a /login y vistas de error
+|   `-- validateObjectId.js    Validación de ids de MongoDB
 |-- models/
 |   |-- relationals/           Modelos de Sequelize
 |   `-- documents/             Modelos de Mongoose
-|-- routes/                    Definición de endpoints
+|-- public/
+|   |-- css/stride.css         Estilos del prototipo (con Bootstrap 5.3.3)
+|   `-- js/stride.js           Mejoras progresivas; las páginas funcionan sin él
+|-- routes/
+|   |-- api/                   Endpoints de la API bajo /api
+|   `-- web/                   Páginas: store.js, auth.js, admin.js y pages.js (Próximamente)
+|-- services/                  Consultas y reglas compartidas por la API y la web
 |-- scripts/
 |   `-- e2e-rupturas.js        Evidencia: rompe cada prueba E2E a propósito
 |-- test/                      Pruebas con mocks (Jest y Supertest)
-|   `-- e2e/                   Pruebas E2E contra la API en ejecución
+|   |-- web/                   Pruebas de las pantallas SSR con servicios simulados
+|   `-- e2e/                   Pruebas E2E contra la aplicación en ejecución (incluye web.e2e.test.js)
 |-- utils/
 |   |-- password.js            Hash y verificación con bcrypt
+|   |-- session-cookie.js      Opciones de la cookie de sesión (httpOnly, sameSite, secure)
+|   |-- validation.js          Errores de express-validator a { campo: mensaje }
 |   |-- rbac.js                Carga de permisos desde la BD
 |   `-- response.js            Formato { message, data }
-|-- views/                     Plantillas Pug
+|-- views/
+|   |-- layouts/               store.pug (tienda) y admin.pug (panel)
+|   |-- partials/              Encabezado, pie, flash, paginación, errores de formulario e idioma
+|   |-- mixins/                productCard, table, formField, statusBadge, shoeArt
+|   |-- store/                 Inicio, catálogo y detalle
+|   |-- auth/                  Inicio de sesión
+|   |-- admin/                 Productos e inventario
+|   |-- errors/                403, 404 y 500
+|   `-- coming-soon.pug        Secciones del prototipo que no se implementan
 |-- app.js                     Middlewares y montaje de routers
 |-- Dockerfile                 Imagen para Render
 |-- eslint.config.js
@@ -712,7 +856,7 @@ El trabajo se organiza en tarjetas del GitHub Project. En este sprint, todas las
    ```bash
    git switch staging
    git pull
-   git switch -c feat/s2-XX-nombre
+   git switch -c feat/s3-XX-nombre
    ```
 
 3. Trabajar únicamente el alcance de la tarjeta.
@@ -720,7 +864,7 @@ El trabajo se organiza en tarjetas del GitHub Project. En este sprint, todas las
 5. Publicar la rama y abrir el Pull Request hacia `staging`:
 
    ```bash
-   git push -u origin feat/s2-XX-nombre
+   git push -u origin feat/s3-XX-nombre
    gh pr create --base staging
    ```
 
