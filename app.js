@@ -25,6 +25,7 @@ const authRouter = require('./routes/api/auth');
 const storeWebRouter = require('./routes/web/store');
 const pagesWebRouter = require('./routes/web/pages');
 const authWebRouter = require('./routes/web/auth');
+const adminWebRouter = require('./routes/web/admin');
 
 const app = express();// crea y devuelve la aplicacion*** importante ***
 
@@ -32,6 +33,7 @@ const app = express();// crea y devuelve la aplicacion*** importante ***
 //vistas son archivos que se usan como plantillas para generar pag html
 app.set('views', path.join(__dirname, 'views'));// aqui buscalas express
 app.set('view engine', 'pug'); //express,  usa pug para interpretar las plantillas
+app.locals.adminSections = require('./utils/admin-sections'); // menu del panel y destino de GET /admin
 
 app.use(logger('dev'));//middleware, activa a morgan que jalamos arriba 'dev' es un formtato de morgan
 if (app.get('env') !== 'test') {
@@ -61,6 +63,7 @@ app.use('/api/orders', ordersRouter);
 app.use('/api/auth', authRouter);
 app.use(webSession);
 app.use('/', authWebRouter);
+app.use('/', adminWebRouter);
 app.use('/', storeWebRouter);
 app.use('/', pagesWebRouter); // "Próximamente" para las secciones que no se implementan
 

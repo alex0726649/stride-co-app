@@ -4,7 +4,6 @@
 //- (lo agrega la sesión web de S3-04), solo las que el rol puede ver.
 //- Ocultar un enlace no sustituye a authorize en la ruta.
 - const canSee = (resource, action) => !locals.can || can(resource, action, 'any')
-- const adminLinks = [{ href: '/admin/products', icon: 'box-seam', label: 'admin.nav.products', resource: 'products', action: 'update' }, { href: '/admin/inventory', icon: 'stack', label: 'admin.nav.inventory', resource: 'inventory', action: 'read' }]
 doctype html
 html(lang=locale)
   head
@@ -20,10 +19,10 @@ html(lang=locale)
     link(rel='stylesheet' href='/css/stride.css')
   body
     aside.admin-sidebar
-      a.brand.d-block.px-3.mb-3(href='/admin') STRIDE#[span -CO]
+      a.brand.px-3.mb-3(href='/admin') STRIDE#[span -CO]
       .sidebar-label.text-uppercase.tiny.px-3.mb-3= __('admin.panel')
       nav.nav.flex-column(aria-label=__('admin.panel'))
-        each link in adminLinks
+        each link in adminSections
           if canSee(link.resource, link.action)
             a.nav-link(href=link.href class=currentPath.startsWith(link.href) ? 'active' : '' aria-current=currentPath.startsWith(link.href) ? 'page' : false)
               i.bi.me-2(class='bi-' + link.icon)
