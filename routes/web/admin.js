@@ -28,10 +28,10 @@ const validateProduct = [
 ];
 
 const validateInventory = [
-  body('stock').isString().withMessage('inventory.invalidQuantity').bail().trim()
-    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
-  body('reserved').isString().withMessage('inventory.invalidQuantity').bail().trim()
-    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
+  body('stock').isString().withMessage('admin.inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('admin.inventory.invalidQuantity'),
+  body('reserved').isString().withMessage('admin.inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('admin.inventory.invalidQuantity'),
 ];
 
 function validVariantId(req, _res, next) {
@@ -39,8 +39,10 @@ function validVariantId(req, _res, next) {
   return next();
 }
 
-// Decisiones 2 y 3: /admin redirige al listado, protegido con products:update:any.
-router.get('/admin', authenticate, authorize('products', 'update', 'any'), controller.index);
+// Decision 2: /admin redirige a la primera seccion del panel que el rol puede ver
+// (productos para admin, inventario para sales). Cada destino conserva su authorize.
+router.get('/admin', authenticate, controller.index);
+// Decision 3: el listado de productos se protege con products:update:any.
 router.get('/admin/products', authenticate, authorize('products', 'update', 'any'), controller.list);
 router.get('/admin/products/new', authenticate, authorize('products', 'create', 'any'), controller.newProduct);
 router.post('/admin/products', authenticate, authorize('products', 'create', 'any'), validateProduct, controller.create);

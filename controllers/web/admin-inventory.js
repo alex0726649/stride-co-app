@@ -22,7 +22,7 @@ async function update(req, res, next) {
   };
   const errors = fieldErrors(req);
   if (!hasErrors(errors) && Number(values.reserved) > Number(values.stock)) {
-    errors.reserved = req.__('inventory.excessReserved');
+    errors.reserved = req.__('admin.inventory.excessReserved');
   }
 
   try {
@@ -38,10 +38,12 @@ async function update(req, res, next) {
     return res.redirect('/admin/inventory');
   } catch (error) {
     if (error.status === 400) {
-      const field = error.messageKey === 'inventory.excessReserved' ? 'reserved' : 'stock';
+      // El servicio usa los mensajes de la API; el panel muestra los suyos, sin nombres de columnas.
+      const excess = error.messageKey === 'inventory.excessReserved';
+      const field = excess ? 'reserved' : 'stock';
       return renderList(req, res, {
         items: await inventoryService.list(), variantId: req.params.variantId, values,
-        errors: { [field]: req.__(error.messageKey || 'inventory.invalidQuantity') }, status: 400,
+        errors: { [field]: req.__(excess ? 'admin.inventory.excessReserved' : 'admin.inventory.invalidQuantity') }, status: 400,
       });
     }
     return next(error);
