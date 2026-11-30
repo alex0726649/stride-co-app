@@ -28,10 +28,10 @@ const validateProduct = [
 ];
 
 const validateInventory = [
-  body('stock').isString().withMessage('inventory.invalidQuantity').bail().trim()
-    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
-  body('reserved').isString().withMessage('inventory.invalidQuantity').bail().trim()
-    .isInt({ min: 0, max: 2147483647 }).withMessage('inventory.invalidQuantity'),
+  body('stock').isString().withMessage('admin.inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('admin.inventory.invalidQuantity'),
+  body('reserved').isString().withMessage('admin.inventory.invalidQuantity').bail().trim()
+    .isInt({ min: 0, max: 2147483647 }).withMessage('admin.inventory.invalidQuantity'),
 ];
 
 function validVariantId(req, _res, next) {

@@ -174,7 +174,9 @@
       "actions": "Actions",
       "save": "Save",
       "updated": "Inventory updated",
-      "empty": "No inventory records."
+      "empty": "No inventory records.",
+      "invalidQuantity": "Enter a whole number between 0 and 2,147,483,647.",
+      "excessReserved": "Reserved units cannot be more than the stock."
     },
     "products": {
       "title": "Products",

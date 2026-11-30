@@ -174,7 +174,9 @@
       "actions": "Acciones",
       "save": "Guardar",
       "updated": "Inventario actualizado",
-      "empty": "No hay registros de inventario."
+      "empty": "No hay registros de inventario.",
+      "invalidQuantity": "Escribe un número entero entre 0 y 2,147,483,647.",
+      "excessReserved": "Las unidades reservadas no pueden ser más que las existencias."
     },
     "products": {
       "title": "Productos",

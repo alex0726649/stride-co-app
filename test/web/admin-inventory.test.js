@@ -105,7 +105,8 @@ describe('ajuste de inventario y validación', () => {
     [{ stock: '5', reserved: '6' }, 'excessReserved'],
   ])('rechaza cantidades inválidas y conserva sus valores: %j', async (values, key) => {
     const res = await asUser('post', '/admin/inventory/20?lang=es').type('form').send(values).expect(400);
-    expect(res.text).toContain(es.inventory[key]);
+    expect(res.text).toContain(es.admin.inventory[key]);
+    expect(res.text).not.toContain(es.inventory[key]);
     expect(res.text).toContain(`value="${values.stock}"`);
     expect(res.text).toContain(`value="${values.reserved}"`);
     expect(spies.update).not.toHaveBeenCalled();
@@ -113,7 +114,7 @@ describe('ajuste de inventario y validación', () => {
 
   it('exige ambos campos', async () => {
     const res = await asUser('post', '/admin/inventory/20').type('form').send({ stock: '3' }).expect(400);
-    expect(res.text).toContain(es.inventory.invalidQuantity);
+    expect(res.text).toContain(es.admin.inventory.invalidQuantity);
     expect(spies.update).not.toHaveBeenCalled();
   });
 
@@ -140,6 +141,12 @@ describe('ajuste de inventario y validación', () => {
     spies.update.mockRejectedValue(createError(400, { messageKey: 'inventory.excessReserved' }));
     const res = await asUser('post', '/admin/inventory/20').type('form')
       .send({ stock: '5', reserved: '4' }).expect(400);
-    expect(res.text).toContain(es.inventory.excessReserved);
+    expect(res.text).toContain(es.admin.inventory.excessReserved);
+  });
+
+  it('muestra los errores del panel en inglés', async () => {
+    const res = await asUser('post', '/admin/inventory/20?lang=en').type('form')
+      .send({ stock: '5', reserved: '6' }).expect(400);
+    expect(res.text).toContain(en.admin.inventory.excessReserved);
   });
 });
